@@ -945,7 +945,7 @@ h4,
         display: -ms-grid;
         display: grid;
         position: relative;
-        -ms-grid-columns: (1fr) [12];
+        -ms-grid-columns: 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr;
         grid-template-columns: repeat(12, 1fr);
     }
     .section-stack .image-stack__item--bottom {
