@@ -266,13 +266,15 @@ npm install @tsparticles/react @tsparticles/slim
 
 ### Basic React implementation
 
+{% raw %}
 ```tsx
 import Particles from "@tsparticles/react";
 import { loadSlim } from "@tsparticles/slim";
 import { useCallback } from "react";
+import type { Engine } from "@tsparticles/engine";
 
 export function ParticleBackground() {
-  const particlesInit = useCallback(async (engine: any) => {
+  const particlesInit = useCallback(async (engine: Engine) => {
     await loadSlim(engine);
   }, []);
 
@@ -319,8 +321,9 @@ export function ParticleBackground() {
   );
 }
 ```
+{% endraw %}
 
-Note: Replace `any` with the appropriate engine type from the installed tsParticles version in production TypeScript code.
+**TypeScript note:** Verify the `Engine` type and initialization callback signature against the installed tsParticles version. Use the exact exported types supported by that version.
 
 ### Recommended use cases
 - Interactive hero backgrounds.
@@ -400,7 +403,7 @@ There is no single universal installation command for every component.
 
 ### Installation
 
-Magic UI components can be added using its component installation instructions.
+Magic UI components can be added using their component installation instructions.
 
 Many components are copied into the project rather than imported from one universal package.
 
@@ -552,7 +555,6 @@ npm install -D @types/three
 ```tsx
 import { Canvas } from "@react-three/fiber";
 import { OrbitControls } from "@react-three/drei";
-import { Mesh } from "three";
 
 function Cube() {
   return (
@@ -697,7 +699,7 @@ export function LoadingAnimation() {
 - Error states.
 - Animated illustrations.
 
-**Use Lottie when:** You need lightweight reusable animations that do not require complex interaction logic.
+**Use Lottie when:** You need reusable animations that do not require complex interaction logic.
 
 ---
 
@@ -1034,17 +1036,17 @@ When implementing cursor effects:
 
 ## Responsive requirements
 
-Desktop:
+**Desktop:**
 - Full interactive cursor effects.
 - More elaborate background animations.
 - Optional 3D experiences.
 
-Tablet:
+**Tablet:**
 - Reduced animation complexity.
 - Simplified particle effects.
 - Touch-friendly interactions.
 
-Mobile:
+**Mobile:**
 - No desktop cursor effects.
 - Reduced particle counts.
 - Optimized 3D rendering.
